@@ -1,0 +1,44 @@
+<nav class="top-nav">
+
+  <!-- Brand -->
+  <div class="nav-left">
+    <span class="brand-icon">�</span>
+    <span class="brand-name">Mickey Store</span>
+  </div>
+
+  <!-- Navigation links -->
+  <ul class="nav-links">
+
+    <!-- Products -->
+    <li>
+      <a routerLink="/shopping" routerLinkActive="link-active" class="nav-link">
+        🛒 Products
+      </a>
+    </li>
+
+    <!-- Order dropdown -->
+    <li class="dropdown" *ngIf="auth.isLoggedIn()">
+      <button type="button" class="nav-link dropdown-toggle" (click)="toggleOrder()">
+        📋 Order
+        <span class="chevron" [class.rotated]="isOrderOpen">▾</span>
+      </button>
+
+      <ul class="dropdown-menu" [class.open]="isOrderOpen">
+        <li>
+          <a routerLink="/cart" routerLinkActive="drop-active" class="drop-link"
+             (click)="closeOrder()">
+            🛑 Current Order
+          </a>
+        </li>
+        <li *ngIf="auth.isEmployee()">
+          <a routerLink="/revenue" routerLinkActive="drop-active" class="drop-link"
+             (click)="closeOrder()">
+            📊 Revenue statistics
+          </a>
+        </li>
+      </ul>
+    </li>
+
+  </ul>
+
+</nav>

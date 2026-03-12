@@ -1,0 +1,97 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>📊 Thống kê doanh thu</h2>
+    <p>Tổng doanh thu từ các đơn hàng đã thanh toán (trạng thái Delivered)</p>
+  </div>
+
+  <!-- Date filter -->
+  <div class="filter-bar">
+    <label class="filter-label">Từ: <input type="date" [(ngModel)]="fromDate" class="filter-input" /></label>
+    <label class="filter-label">Đến: <input type="date" [(ngModel)]="toDate"   class="filter-input" /></label>
+    <button class="btn btn-primary" (click)="load()">🔄 Tải dữ liệu</button>
+  </div>
+
+  <div class="loading-box" *ngIf="loading()">⏳ Đang tải...</div>
+  <div class="error-box"   *ngIf="error()">{{ error() }}</div>
+
+  <!-- Overview cards -->
+  <div class="stats-cards" *ngIf="data() && !loading()">
+    <div class="stat-card stat-card--blue">
+      <div class="stat-icon">💰</div>
+      <div class="stat-label">Tổng doanh thu</div>
+      <div class="stat-value">{{ formatPrice(data().totalRevenue) }}</div>
+    </div>
+    <div class="stat-card stat-card--green">
+      <div class="stat-icon">📋</div>
+      <div class="stat-label">Số đơn hàng</div>
+      <div class="stat-value">{{ data().totalOrders }}</div>
+    </div>
+    <div class="stat-card stat-card--orange">
+      <div class="stat-icon">📈</div>
+      <div class="stat-label">Trung bình/đơn</div>
+      <div class="stat-value">{{ formatPrice(data().averageOrderValue) }}</div>
+    </div>
+  </div>
+
+  <!-- Monthly breakdown -->
+  <ng-container *ngIf="data() && !loading()">
+    <h3 class="section-title">Doanh thu theo tháng</h3>
+    <table class="data-table">
+      <thead><tr><th>Năm</th><th>Tháng</th><th>Số đơn</th><th>Doanh thu</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let row of data().byMonth">
+          <td>{{ row.year }}</td>
+          <td>{{ monthName(row.month) }}</td>
+          <td>{{ row.orders }}</td>
+          <td class="td-price">{{ formatPrice(row.revenue) }}</td>
+        </tr>
+        <tr *ngIf="data().byMonth.length === 0">
+          <td colspan="4" class="empty-row">Không có dữ liệu</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Top products -->
+    <h3 class="section-title">Top 5 sản phẩm bán chạy</h3>
+    <table class="data-table">
+      <thead><tr><th>Hạng</th><th>Sản phẩm</th><th>Model</th><th>Hãng</th><th>Đã bán</th><th>Doanh thu</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let p of data().topProducts; let i = index">
+          <td><span class="rank-badge">{{ i + 1 }}</span></td>
+          <td>{{ p.name }}</td>
+          <td><span class="meta-badge model">{{ p.model }}</span></td>
+          <td>{{ p.madeBy }}</td>
+          <td>{{ p.totalSold }}</td>
+          <td class="td-price">{{ formatPrice(p.totalRevenue) }}</td>
+        </tr>
+        <tr *ngIf="data().topProducts.length === 0">
+          <td colspan="6" class="empty-row">Không có dữ liệu</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Revenue by category -->
+    <h3 class="section-title">Doanh thu theo danh mục</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Danh mục</th>
+          <th>Số sản phẩm đã bán</th>
+          <th>Doanh thu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of data().byCategory">
+          <td><strong>{{ c.categoryName }}</strong></td>
+          <td>{{ c.totalSold }}</td>
+          <td class="td-price">{{ formatPrice(c.totalRevenue) }}</td>
+        </tr>
+        <tr *ngIf="!data().byCategory || data().byCategory.length === 0">
+          <td colspan="3" class="empty-row">Không có dữ liệu</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+</div>

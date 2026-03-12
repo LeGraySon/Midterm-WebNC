@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="MacBook Pro 14">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="620" cy="110" r="95" fill="#a78bfa" opacity="0.18"/>
+  <circle cx="170" cy="390" r="120" fill="#22d3ee" opacity="0.12"/>
+  <rect x="40" y="60" width="720" height="380" rx="28" fill="#0b1220" opacity="0.35" stroke="#475569"/>
+  <text x="80" y="170" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700">MacBook Pro 14</text>
+  <text x="80" y="220" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="20">MBP-M3-14</text>
+  <text x="80" y="300" fill="#cbd5f5" font-family="Segoe UI, Arial, sans-serif" font-size="18">Apple M3 Pro power</text>
+  <text x="80" y="340" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="16">Mickey Store</text>
+</svg>

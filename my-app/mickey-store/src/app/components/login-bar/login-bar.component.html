@@ -1,0 +1,43 @@
+<!-- ── LOGGED IN: show Welcome + logout ─────────────────────────────── -->
+<div class="login-bar" *ngIf="auth.isLoggedIn(); else showForm">
+  <span class="bar-icon">{{ auth.isEmployee() ? '💼' : '👤' }}</span>
+  <span class="welcome-label">Chào mừng,</span>
+  <strong class="welcome-name">{{ auth.displayName() }}</strong>
+  <span class="role-badge" [class.emp]="auth.isEmployee()">
+    {{ auth.isEmployee() ? 'Nhân viên' : 'Khách hàng' }}
+  </span>
+  <button type="button" class="btn-logout" (click)="logout()" title="Đăng xuất">
+    ✕ Đăng xuất
+  </button>
+</div>
+
+<!-- ── NOT LOGGED IN: inline login form ─────────────────────────────── -->
+<ng-template #showForm>
+  <div class="login-bar login-bar--form">
+
+    <!-- Role selector -->
+    <div class="role-group">
+      <button type="button" class="role-btn" [class.active]="role === 'customer'"
+              (click)="role = 'customer'">👤 Khách hàng</button>
+      <button type="button" class="role-btn" [class.active]="role === 'employee'"
+              (click)="role = 'employee'">💼 Nhân viên</button>
+    </div>
+
+    <!-- Email -->
+    <input type="email"
+           [(ngModel)]="email"
+           class="bar-input"
+           placeholder="Nhập email đăng nhập..."
+           (keyup.enter)="login()" />
+
+    <!-- Submit -->
+    <button type="button" class="btn-login" (click)="login()" [disabled]="loading">
+      <span *ngIf="!loading">🔓 Đăng nhập</span>
+      <span *ngIf="loading">⏳ Đang xử lý…</span>
+    </button>
+
+    <!-- Error -->
+    <span class="bar-error" *ngIf="error">⚠ {{ error }}</span>
+
+  </div>
+</ng-template>

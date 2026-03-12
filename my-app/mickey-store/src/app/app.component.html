@@ -1,0 +1,28 @@
+<div class="app-wrapper">
+
+  <!-- ZONE C: top navigation menu -->
+  <header class="zone-c">
+    <app-menu></app-menu>
+  </header>
+
+  <!-- Middle row: D (main content) + A (student info) -->
+  <div class="main-body">
+
+    <!-- ZONE D: router outlet (main content) -->
+    <main class="zone-d">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- ZONE A: student info column (animates up/down) -->
+    <aside class="zone-a">
+      <app-student-info></app-student-info>
+    </aside>
+
+  </div>
+
+  <!-- ZONE B: bottom login / welcome bar -->
+  <footer class="zone-b">
+    <app-login-bar></app-login-bar>
+  </footer>
+
+</div>

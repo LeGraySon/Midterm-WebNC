@@ -1,0 +1,20 @@
+<div class="student-card">
+
+  <!-- Bouncing avatar -->
+  <div class="avatar-wrapper">
+    <img [src]="profileImg" [alt]="studentName" class="avatar" />
+    <span class="panda-badge">🐼</span>
+  </div>
+
+  <!-- Info -->
+  <div class="info">
+    <h1 class="store-title">Mickey Store</h1>
+    <div class="student-details">
+      <span class="chip id-chip">ID: {{ studentId }}</span>
+      <span class="chip name-chip">🎓 {{ studentName }}</span>
+      <span class="chip class-chip">🏫 {{ className }}</span>
+      <span class="chip course-chip">📚 {{ courseName }}</span>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,301 @@
+/* Global Mickey Store styles */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+}
+
+/* -- Page container (Zone C content) ------------------------------------ */
+.page-container {
+  max-width: 1100px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* -- Filter bar ----------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  margin-bottom: 22px;
+}
+
+.filter-input {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.87rem;
+  outline: none;
+  transition: border 0.2s;
+  min-width: 140px;
+}
+
+.filter-input:focus { border-color: #63b3ed; }
+.filter-input--sm   { min-width: 110px; }
+
+/* -- Buttons -------------------------------------------------------------- */
+.btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover  { opacity: 0.88; }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary { background: #3182ce; color: #fff; }
+.btn-accent  { background: #e53e3e; color: #fff; font-size: 0.8rem; padding: 6px 14px; }
+.btn-full    { width: 100%; margin-top: 12px; padding: 11px; font-size: 0.95rem; }
+
+/* -- Product grid --------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.12);
+}
+
+.product-img {
+  font-size: 2.5rem;
+  text-align: center;
+  padding: 8px 0;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.product-info h4       { font-size: 0.95rem; color: #1e293b; font-weight: 700; }
+.product-model,
+.product-maker         { font-size: 0.78rem; color: #64748b; }
+.product-price         { font-size: 1rem; color: #e53e3e; font-weight: 700; }
+
+/* -- Data table ----------------------------------------------------------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  margin-bottom: 22px;
+}
+
+.data-table thead {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.data-table th,
+.data-table td {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table tbody tr:hover { background: #f8fafc; }
+
+.empty-row {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+  padding: 22px !important;
+}
+
+/* -- Cart summary --------------------------------------------------------- */
+.cart-summary {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  max-width: 380px;
+  margin-left: auto;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.summary-row.total {
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-bottom: none;
+  padding-top: 10px;
+}
+
+.discount { color: #38a169; }
+
+/* -- Stats cards ---------------------------------------------------------- */
+.stats-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 160px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  border-left: 5px solid currentColor;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-card--blue   { color: #3182ce; }
+.stat-card--green  { color: #38a169; }
+.stat-card--orange { color: #dd6b20; }
+
+.stat-icon  { font-size: 1.6rem; }
+.stat-label { font-size: 0.8rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.stat-value { font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 20px 0 10px;
+  padding-left: 2px;
+  border-left: 4px solid #3182ce;
+  padding-left: 10px;
+}
+
+/* -- Rank badge ----------------------------------------------------------- */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.rank-badge.gold   { background: #f6e05e; color: #744210; }
+.rank-badge.silver { background: #e2e8f0; color: #4a5568; }
+.rank-badge.bronze { background: #fbd38d; color: #7b341e; }
+
+/* -- VIP badges ----------------------------------------------------------- */
+.vip-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f6e05e, #f6ad55);
+  color: #744210;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.regular-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* -- Loading / Error boxes ------------------------------------------------ */
+.loading-box {
+  padding: 1rem;
+  border-radius: 8px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.error-box {
+  padding: 1rem;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #c53030;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+/* -- Filter label --------------------------------------------------------- */
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+/* -- VIP table row highlight ---------------------------------------------- */
+.vip-row:first-child td { background: rgba(246,224,94,.08); }
+
+/* -- Table price cell ----------------------------------------------------- */
+.data-table td.td-price,
+.data-table th.td-price {
+  white-space: nowrap;
+  font-weight: 600;
+  color: #2b6cb0;
+}
+
+.data-table td.td-name { font-weight: 600; color: #1e293b; }
+
+/* -- Meta badge ----------------------------------------------------------- */
+.meta-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.meta-badge.model  { background: #ebf8ff; color: #2b6cb0; }
+.meta-badge.brand  { background: #fff5f5; color: #c53030; }

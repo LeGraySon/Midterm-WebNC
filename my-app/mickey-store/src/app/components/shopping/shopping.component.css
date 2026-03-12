@@ -1,0 +1,179 @@
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+/* Product card */
+.product-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Image area */
+.product-img {
+  height: 140px;
+  background: linear-gradient(135deg, #f0f4ff, #e5eeff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-icon {
+  font-size: 3.5rem;
+}
+
+/* Info */
+.product-info {
+  padding: 0.9rem 1rem;
+  flex: 1;
+}
+
+.product-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem 0;
+}
+
+.product-meta {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.meta-badge {
+  font-size: 0.74rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.meta-badge.model {
+  background: #e8f0fe;
+  color: #185abc;
+}
+
+.meta-badge.brand {
+  background: #fce8e6;
+  color: #c5221f;
+}
+
+.product-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f3460;
+  margin: 0.3rem 0;
+}
+
+.product-stock {
+  font-size: 0.8rem;
+  color: #5f6368;
+  margin: 0;
+}
+
+.product-stock.low {
+  color: #e53935;
+  font-weight: 600;
+}
+
+/* Actions area */
+.product-actions {
+  padding: 0.7rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.in-cart-badge {
+  font-size: 0.78rem;
+  color: #1a7f4b;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-buy {
+  width: 100%;
+  padding: 0.6rem;
+  background: linear-gradient(135deg, #0f3460, #533483);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+
+.btn-buy:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.btn-buy.added {
+  background: linear-gradient(135deg, #1a7f4b, #2e9c62);
+}
+
+.btn-buy:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Empty state */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+  font-size: 1rem;
+}
+
+/* States */
+.loading-box, .error-box {
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.loading-box {
+  background: #f0f4ff;
+  color: #185abc;
+}
+
+.error-box {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+/* Outline button variant */
+.btn.btn-outline {
+  background: transparent;
+  border: 2px solid #0f3460;
+  color: #0f3460;
+}
+
+.btn.btn-outline:hover {
+  background: #0f3460;
+  color: #fff;
+}

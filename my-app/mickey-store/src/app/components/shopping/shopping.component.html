@@ -1,0 +1,79 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>🛒 Shopping</h2>
+    <p>Tìm kiếm và mua sắm sản phẩm</p>
+  </div>
+
+  <!-- ─ Search / Filter bar ─────────────────────────────────────────── -->
+  <div class="filter-bar">
+    <input [(ngModel)]="filterName"     class="filter-input" placeholder="🔍 Tên sản phẩm" />
+    <input [(ngModel)]="filterModel"    class="filter-input" placeholder="Model" />
+    <input [(ngModel)]="filterMadeBy"   class="filter-input" placeholder="Hãng sản xuất" />
+    <input [(ngModel)]="filterMinPrice" class="filter-input filter-input--sm" type="number" placeholder="Giá tối thiểu" />
+    <input [(ngModel)]="filterMaxPrice" class="filter-input filter-input--sm" type="number" placeholder="Giá tối đa" />
+
+    <!-- Q9: Category dropdown filter -->
+    <select [(ngModel)]="filterCategoryId" class="filter-input filter-select">
+      <option value="">📂 Tất cả danh mục</option>
+      <option *ngFor="let c of categories()" [value]="c._id">{{ c.name }}</option>
+    </select>
+
+    <button class="btn btn-primary" (click)="search()">🔍 Tìm kiếm</button>
+    <button class="btn btn-outline" (click)="reset()">↺ Đặt lại</button>
+  </div>
+
+  <!-- Loading / Error -->
+  <div class="loading-box" *ngIf="loading()">  ⏳ Đang tải sản phẩm...</div>
+  <div class="error-box"   *ngIf="error()">{{ error() }}</div>
+
+  <!-- ─ Product Grid ─────────────────────────────────────────────── -->
+  <div class="product-grid" *ngIf="!loading()">
+
+    <div class="product-card" *ngFor="let p of products()">
+
+      <!-- Image / icon -->
+      <div class="product-img">
+        <img [src]="p.imageUrl || '/assets/products/placeholder.svg'" [alt]="p.name" class="product-photo" />
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        <h4 class="product-name">{{ p.name }}</h4>
+        <div class="product-meta">
+          <span class="meta-badge model">📌 {{ p.model }}</span>
+          <span class="meta-badge brand">🏭 {{ p.madeBy }}</span>
+        </div>
+        <p class="product-price">{{ formatPrice(p.price) }}</p>
+        <p class="product-stock" [class.low]="p.stock <= 5">
+          Kho: {{ p.stock }} cái
+        </p>
+      </div>
+
+      <!-- BUY button -->
+      <div class="product-actions">
+        <span *ngIf="qtyInCart(p._id) > 0" class="in-cart-badge">
+          ✅ {{ qtyInCart(p._id) }} trong giỏ
+        </span>
+        <button class="btn-buy"
+                [class.added]="addedMap[p._id]"
+                (click)="addToCart(p)"
+                [disabled]="p.stock === 0">
+          <span *ngIf="!addedMap[p._id]">🛒 MUA</span>
+          <span *ngIf="addedMap[p._id]">✅ Đã thêm!</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="products().length === 0">
+      <span>🔍 Không tìm thấy sản phẩm phù hợp.</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+

@@ -1,0 +1,57 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>⭐ Khách hàng VIP</h2>
+    <p>Top khách hàng theo tổng chi tiêu</p>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-bar">
+    <label class="filter-label">Hiển thị Top:
+      <select [(ngModel)]="limit" class="filter-input filter-input--sm">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" (click)="load()">🔄 Tải</button>
+  </div>
+
+  <div class="loading-box" *ngIf="loading()">⏳ Đang tải...</div>
+  <div class="error-box"   *ngIf="error()">{{ error() }}</div>
+
+  <!-- VIP table -->
+  <table class="data-table" *ngIf="!loading()">
+    <thead>
+      <tr>
+        <th>Hạng</th>
+        <th>Họ tên</th>
+        <th>Email</th>
+        <th>Số điện thoại</th>
+        <th>Tổng chi tiêu</th>
+        <th>VIP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of customers(); let i = index" class="vip-row">
+        <td>
+          <span class="rank-badge" [class.gold]="i === 0" [class.silver]="i === 1" [class.bronze]="i === 2">
+            {{ i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1 }}
+          </span>
+        </td>
+        <td class="td-name">{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.phone }}</td>
+        <td class="td-price">{{ formatPrice(c.totalSpent) }}</td>
+        <td>
+          <span class="vip-badge" *ngIf="c.isVIP">⭐ VIP</span>
+          <span class="regular-badge" *ngIf="!c.isVIP">ThưỜng</span>
+        </td>
+      </tr>
+      <tr *ngIf="customers().length === 0">
+        <td colspan="6" class="empty-row">Không có khách hàng VIP</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

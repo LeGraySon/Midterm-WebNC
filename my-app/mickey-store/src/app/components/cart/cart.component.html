@@ -1,0 +1,81 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>🛑 Giỏ hàng</h2>
+    <p>Kiểm tra sản phẩm trước khi thanh toán</p>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-cart" *ngIf="cart.items().length === 0">
+    <span>🛒 Giỏ hàng trống — hãy vào Shopping để mua sắm!</span>
+  </div>
+
+  <!-- Cart table -->
+  <table class="data-table" *ngIf="cart.items().length > 0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Sản phẩm</th>
+        <th>Model</th>
+        <th>Hãng</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Thành tiền</th>
+        <th>Xóa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cart.items(); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td class="td-name">{{ item.name }}</td>
+        <td><span class="meta-badge model">{{ item.model }}</span></td>
+        <td>{{ item.madeBy }}</td>
+        <td class="td-price">{{ formatPrice(item.unitPrice) }}</td>
+        <td>
+          <div class="qty-ctrl">
+            <button class="qty-btn" (click)="cart.decrement(item.productId)">−</button>
+            <span class="qty-val">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="cart.increment(item.productId)">+</button>
+          </div>
+        </td>
+        <td class="td-price">{{ formatPrice(item.unitPrice * item.quantity) }}</td>
+        <td>
+          <button class="btn-remove" (click)="cart.remove(item.productId)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Summary -->
+  <div class="cart-summary" *ngIf="cart.items().length > 0">
+    <div class="summary-row">
+      <span>Tổng tiền hàng:</span>
+      <strong>{{ formatPrice(cart.totalAmount()) }}</strong>
+    </div>
+    <div class="summary-row" *ngIf="vipDiscount() > 0">
+      <span>⭐ Giảm giá VIP (5%):</span>
+      <strong class="discount">- {{ formatPrice(vipDiscount()) }}</strong>
+    </div>
+    <div class="summary-row total">
+      <span>Thành tiền:</span>
+      <strong>{{ formatPrice(finalAmount()) }}</strong>
+    </div>
+
+    <div class="checkout-msg" [class.success]="checkoutStatus.startsWith('✅')"
+                               [class.fail]="checkoutStatus.startsWith('❌')"
+         *ngIf="checkoutStatus">
+      {{ checkoutStatus }}
+    </div>
+
+    <div class="cart-actions">
+      <button class="btn btn-outline" (click)="cart.clear()">🗑️ Xóa tất cả</button>
+      <button class="btn btn-primary btn-checkout"
+              [disabled]="checkoutLoading"
+              (click)="checkout()">
+        <span *ngIf="!checkoutLoading">💳 Thanh toán</span>
+        <span *ngIf="checkoutLoading">⏳ Đang xử lý...</span>
+      </button>
+    </div>
+  </div>
+
+</div>
